@@ -1,0 +1,8 @@
+Validation effective, 20 décembre 2026.
+Spring Boot 3.5.0 / Java 21 (source et cible 17) / H2 2.3.232.
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.603 s -- in com.example.banque.BanqueGraphQLTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+[INFO] Total time:  20.157 s
+
+Le JDK minimal du poste de validation ne contient pas ct.sym, donc la compilation locale a utilisé les options source/target 17 au lieu de --release. Le POM conserve Java 17 pour un JDK standard.

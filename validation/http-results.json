@@ -1,0 +1,237 @@
+{
+  "allComptes": {
+    "query": "query { allComptes { id solde dateCreation type } }",
+    "variables": {},
+    "response": {
+      "data": {
+        "allComptes": [
+          {
+            "id": "1",
+            "solde": 1500.0,
+            "dateCreation": "2024-11-18",
+            "type": "COURANT"
+          },
+          {
+            "id": "2",
+            "solde": 3000.0,
+            "dateCreation": "2024-11-17",
+            "type": "EPARGNE"
+          }
+        ]
+      }
+    }
+  },
+  "compteById": {
+    "query": "query { compteById(id:1) { id solde dateCreation type } }",
+    "variables": {},
+    "response": {
+      "data": {
+        "compteById": {
+          "id": "1",
+          "solde": 1500.0,
+          "dateCreation": "2024-11-18",
+          "type": "COURANT"
+        }
+      }
+    }
+  },
+  "variable": {
+    "query": "query($id:ID){compteById(id:$id){id type}}",
+    "variables": {
+      "id": "2"
+    },
+    "response": {
+      "data": {
+        "compteById": {
+          "id": "2",
+          "type": "EPARGNE"
+        }
+      }
+    }
+  },
+  "saveCompte": {
+    "query": "mutation { saveCompte(compte:{solde:1500.0,dateCreation:\"2024/11/18\",type:COURANT}){id solde type} }",
+    "variables": {},
+    "response": {
+      "data": {
+        "saveCompte": {
+          "id": "3",
+          "solde": 1500.0,
+          "type": "COURANT"
+        }
+      }
+    }
+  },
+  "totalSolde": {
+    "query": "query{totalSolde{count sum average}}",
+    "variables": {},
+    "response": {
+      "data": {
+        "totalSolde": {
+          "count": 3,
+          "sum": 6000.0,
+          "average": 2000.0
+        }
+      }
+    }
+  },
+  "depot": {
+    "query": "mutation { addTransaction(transaction:{compteId:1,montant:500,date:\"2024/11/18\",type:DEPOT}){id montant date type compte{id solde}} }",
+    "variables": {},
+    "response": {
+      "data": {
+        "addTransaction": {
+          "id": "1",
+          "montant": 500.0,
+          "date": "2024-11-18",
+          "type": "DEPOT",
+          "compte": {
+            "id": "1",
+            "solde": 2000.0
+          }
+        }
+      }
+    }
+  },
+  "retrait": {
+    "query": "mutation { addTransaction(transaction:{compteId:1,montant:200,date:\"2024-11-19\",type:RETRAIT}){id montant date type compte{id solde}} }",
+    "variables": {},
+    "response": {
+      "data": {
+        "addTransaction": {
+          "id": "2",
+          "montant": 200.0,
+          "date": "2024-11-19",
+          "type": "RETRAIT",
+          "compte": {
+            "id": "1",
+            "solde": 1800.0
+          }
+        }
+      }
+    }
+  },
+  "compteTransactions": {
+    "query": "query{compteTransactions(id:1){id montant date type}}",
+    "variables": {},
+    "response": {
+      "data": {
+        "compteTransactions": [
+          {
+            "id": "1",
+            "montant": 500.0,
+            "date": "2024-11-18",
+            "type": "DEPOT"
+          },
+          {
+            "id": "2",
+            "montant": 200.0,
+            "date": "2024-11-19",
+            "type": "RETRAIT"
+          }
+        ]
+      }
+    }
+  },
+  "allTransactions": {
+    "query": "query{allTransactions{id montant date type compte{id solde}}}",
+    "variables": {},
+    "response": {
+      "data": {
+        "allTransactions": [
+          {
+            "id": "1",
+            "montant": 500.0,
+            "date": "2024-11-18",
+            "type": "DEPOT",
+            "compte": {
+              "id": "1",
+              "solde": 1800.0
+            }
+          },
+          {
+            "id": "2",
+            "montant": 200.0,
+            "date": "2024-11-19",
+            "type": "RETRAIT",
+            "compte": {
+              "id": "1",
+              "solde": 1800.0
+            }
+          }
+        ]
+      }
+    }
+  },
+  "transactionStats": {
+    "query": "query{transactionStats{count sumDepots sumRetraits}}",
+    "variables": {},
+    "response": {
+      "data": {
+        "transactionStats": {
+          "count": 2,
+          "sumDepots": 500.0,
+          "sumRetraits": 200.0
+        }
+      }
+    }
+  },
+  "compteInexistant": {
+    "query": "query{compteById(id:42){id}}",
+    "variables": {},
+    "response": {
+      "errors": [
+        {
+          "message": "Compte 42 not found",
+          "locations": [
+            {
+              "column": 7,
+              "line": 1
+            }
+          ],
+          "path": [
+            "compteById"
+          ],
+          "extensions": {
+            "classification": "NOT_FOUND"
+          }
+        }
+      ],
+      "data": {
+        "compteById": null
+      }
+    }
+  },
+  "retraitRefuse": {
+    "query": "mutation { addTransaction(transaction:{compteId:1,montant:9999,date:\"2024-11-19\",type:RETRAIT}){id} }",
+    "variables": {},
+    "response": {
+      "errors": [
+        {
+          "message": "Solde insuffisant",
+          "locations": [
+            {
+              "column": 12,
+              "line": 1
+            }
+          ],
+          "path": [
+            "addTransaction"
+          ],
+          "extensions": {
+            "classification": "BAD_REQUEST"
+          }
+        }
+      ],
+      "data": {
+        "addTransaction": null
+      }
+    }
+  },
+  "/graphiql": {
+    "status": 200
+  },
+  "/h2-console/": {
+    "status": 200
+  }
+}

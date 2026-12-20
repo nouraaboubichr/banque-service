@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.example.banque.BanqueGraphQLTest
+-------------------------------------------------------------------------------
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.603 s -- in com.example.banque.BanqueGraphQLTest

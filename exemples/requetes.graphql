@@ -1,0 +1,51 @@
+# Exécuter une seule opération à la fois dans GraphiQL.
+query TousLesComptes {
+  allComptes { id solde dateCreation type }
+}
+
+query CompteParId {
+  compteById(id: 1) { id solde dateCreation type }
+}
+
+# Variables : {"id":"1"}
+query CompteAvecVariable($id: ID) {
+  compteById(id: $id) { id type }
+}
+
+mutation NouveauCompte {
+  saveCompte(compte: { solde: 1500.0, dateCreation: "2024/11/18", type: COURANT }) {
+    id solde dateCreation type
+  }
+}
+
+query StatistiquesSoldes {
+  totalSolde { count sum average }
+}
+
+mutation NouveauDepot {
+  addTransaction(transaction: { compteId: 1, montant: 500.0, date: "2024/11/18", type: DEPOT }) {
+    id montant date type compte { id solde }
+  }
+}
+
+mutation NouveauRetrait {
+  addTransaction(transaction: { compteId: 1, montant: 200.0, date: "2024-11-19", type: RETRAIT }) {
+    id montant date type compte { id solde }
+  }
+}
+
+query TransactionsCompte {
+  compteTransactions(id: 1) { id montant date type }
+}
+
+query ToutesLesTransactions {
+  allTransactions { id montant date type compte { id solde } }
+}
+
+query StatistiquesTransactions {
+  transactionStats { count sumDepots sumRetraits }
+}
+
+query CompteInexistant {
+  compteById(id: 42) { id solde }
+}

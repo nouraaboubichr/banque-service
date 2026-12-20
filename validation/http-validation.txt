@@ -1,0 +1,15 @@
+OK allComptes
+OK compteById
+OK variable
+OK saveCompte
+OK totalSolde
+OK depot
+OK retrait
+OK compteTransactions
+OK allTransactions
+OK transactionStats
+OK compteInexistant
+OK retraitRefuse
+OK /graphiql
+OK /h2-console/
+12 appels GraphQL, et accès GraphiQL/H2 : OK
