@@ -37,92 +37,6 @@ Arrêter toute autre application utilisant le port 8082. La base H2 est volatile
 
 **TP local uniquement :** GraphiQL et la console H2 sont activés sans authentification pour les exercices. Ne pas déployer cette configuration sur Internet ni utiliser de données bancaires réelles.
 
-## Structure
-
-```text
-banque-service/
-├── pom.xml
-├── mvnw / mvnw.cmd
-├── exemples/requetes.graphql
-└── src/
-    ├── main/
-    │   ├── java/com/example/banque/
-    │   │   ├── BanqueServiceApplication.java
-    │   │   ├── entities/        Compte, Transaction, TypeCompte, TypeTransaction
-    │   │   ├── repositories/    CompteRepository, TransactionRepository
-    │   │   ├── dto/             CompteRequest, TransactionRequest, statistiques
-    │   │   ├── service/         BanqueService
-    │   │   ├── exceptions/      GraphQLExceptionHandler
-    │   │   └── web/             CompteControllerGraphQL
-    │   └── resources/
-    │       ├── application.properties
-    │       └── graphql/schema.graphqls
-    └── test/java/com/example/banque/BanqueGraphQLTest.java
-```
-
-## Requêtes à tester dans GraphiQL
-
-Les opérations sont regroupées dans `exemples/requetes.graphql`. Copier une opération à la fois dans GraphiQL, ou utiliser les opérations nommées.
-
-### Tous les comptes
-
-```graphql
-query {
-  allComptes { id solde dateCreation type }
-}
-```
-
-### Compte identifié et variable
-
-```graphql
-query ($id: ID) {
-  compteById(id: $id) { id type solde }
-}
-```
-
-Dans **Variables**, saisir `{"id": "1"}`. GraphQL sérialise normalement un champ ID comme chaîne (par exemple "1").
-
-### Créer un compte
-
-```graphql
-mutation {
-  saveCompte(compte: {solde:1500.0, dateCreation:"2024/11/18", type:COURANT}) {
-    id solde dateCreation type
-  }
-}
-```
-
-### Statistiques des soldes
-
-```graphql
-query {
-  totalSolde { count sum average }
-}
-```
-
-Après la création précédente sur la base initiale : count = 3, sum = 6000, average = 2000.
-
-### Ajouter une transaction
-
-```graphql
-mutation {
-  addTransaction(transaction:{compteId:1,montant:500.0,date:"2024/11/18",type:DEPOT}) {
-    id montant type compte { id solde }
-  }
-}
-```
-
-Le solde du compte 1 passe de 1500 à 2000 DH. Si l'on exécute ensuite un retrait de 200 DH, son solde passe à 1800 DH.
-
-```graphql
-query {
-  compteTransactions(id:1) { id montant date type }
-  allTransactions { id montant date type compte { id } }
-  transactionStats { count sumDepots sumRetraits }
-}
-```
-
-Après un dépôt de 500 et un retrait de 200 (dans cet ordre), transactionStats retourne count = 2, sumDepots = 500, sumRetraits = 200.
 
 ### Vérification dans H2
 
@@ -159,12 +73,11 @@ Le message est "Compte 42 not found", avec classification NOT_FOUND. Les erreurs
 Sous Windows : `mvnw.cmd clean test`.
 
 Les tests Spring Boot + MockMvc exécutent les requêtes et mutations GraphQL via le vrai service Spring et H2, et vérifient également les erreurs, les statistiques vides et la mise à jour du solde.
+<img width="508" height="353" alt="image" src="https://github.com/user-attachments/assets/cc5341d3-6d0e-41bf-acff-72717679b481" />
+<img width="499" height="338" alt="image" src="https://github.com/user-attachments/assets/b61d0f62-d1df-4a7d-86fc-1cb63a5a2aa4" />
+<img width="545" height="350" alt="image" src="https://github.com/user-attachments/assets/8a29ccce-f290-45df-8962-d1bbd4aec675" />
+<img width="543" height="356" alt="image" src="https://github.com/user-attachments/assets/02a2b736-e6c4-4832-bea4-06d0a371568a" />
 
-### Validation réalisée
 
-- Compilation Maven du projet : BUILD SUCCESS.
-- 8 tests Spring Boot + MockMvc : 0 échec, 0 erreur.
-- 12 requêtes et mutations vérifiées sur le JAR démarré avec Tomcat ; les pages GraphiQL et H2 répondent en HTTP 200.
-- Les réponses réelles et le script d'intégration sont dans `validation/`.
 
-Les tests HTTP créent et modifient des données de démonstration. Pour reproduire la séquence, redémarrer d'abord la base H2 (arrêter puis relancer l'application) et lancer `python validation/verify_http.py`.
+
